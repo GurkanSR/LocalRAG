@@ -1,0 +1,24 @@
+# --- In-Process RAG Engine dependencies ---
+# Vektör matematiği ve SQLite BLOB serileştirme
+numpy>=1.26.0
+
+# In-process embedding modeli (PyTorch tabanlı, harici servis gerektirmez)
+sentence-transformers>=3.0.0
+
+# In-process GGUF LLM çalıştırıcı (llama.cpp Python bağlaması)
+# CPU prebuilt wheel için:
+#   pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+# CUDA (GPU offload) prebuilt wheel için (CUDA 12.4 örneği):
+#   pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124
+llama-cpp-python>=0.3.0
+
+# GGUF model dosyasını HF Hub'dan tek seferlik indirmek için
+huggingface_hub>=0.23.0
+
+# Web arayüzü
+streamlit>=1.35.0
+
+# Doküman okuyucular (PDF / Word / PowerPoint)
+pypdf>=5.0.0
+python-docx>=1.1.0
+python-pptx>=1.0.0

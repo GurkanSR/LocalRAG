@@ -1,0 +1,106 @@
+🧠 AI & Data Engineering: "Hayatta Kalma ve Yükselme" Rehberi
+1. "Junior" Balonu Söndü, "Mühendis" Devri Başladı
+Piyasa kötü değil, piyasa seçici. Eskiden iki Python kütüphanesi bilen veri bilimci oluyordu, o devir bitti.
+
+GitHub Vitrini: "MNIST rakam sınıflandırma" veya "Titanic veri seti" projesi olanın CV'sini direkt çöpe atıyorlar. Senin profilin Sistem Tasarımı kokmalı.
+
+Aksiyon: Bir veri pipeline'ı kur (Airflow/Prefect). Veriyi çek, temizle, bir Vector DB'ye (Pinecone/Milvus) göm ve üzerine bir RAG sistemi kur. Bunu Dockerize et. README dosyasına "Sistem Mimarisi" şeması koy. Kod yazma, sistem inşa et.
+
+2. AI Yazılımcılığı Bitiriyor mu? (Gerçekçi Bakış)
+Yazılımcılığı bitirmiyor, "ameleliği" bitiriyor. Artık sadece kod yazan değil, o kodu denetleyen ve mimariyi kuran adam para kazanacak.
+
+Bakış Açısı: ChatGPT senin rakibin değil, senin "kod üreten motorun". Sen ise o motorun pilotusun.
+
+Mühendislik Kalitesi: AI'ya kod yazdırmak kolay, o kodun bakımını (maintenance) yapmak ve teknik borç (technical debt) oluşturmadan sisteme entegre etmek zor. Farkını burada koy: AI'nın yazdığı kodu optimize et, güvenlik açıklarını tara, birim testlerini (unit tests) yazdır.
+
+3. LLM ve AI Uygulaması Geliştirmek (The Real Stack)
+"API'ye istek attım, cevap geldi" demekle AI Engineer olunmaz. O işin en basit kısmı.
+
+Gerçek Stack: Python şart. LangChain veya LlamaIndex'i sadece kütüphane olarak değil, mantığını (Chains, Agents) anlayarak kullan.
+
+Data Engineering Dokunuşu: Bir LLM uygulamasının kalbi veridir. Vektör veritabanlarını, embedding modellerini ve "Data Chunking" stratejilerini öğren. Veri ne kadar kaliteliyse, model o kadar zeki görünür. Sen veriyi yöneten adamsın.
+
+4. Roadmap (Pusulanı Doğru Ayarla)
+Roadmap.sh harika ama AI/DE için şu üçlüye odaklan:
+
+Data Engineering: SQL (ileri seviye), Spark, Kafka, Airflow.
+
+AI Engineering: LLM Ops, RAG mimarileri, Model Evaluation (Modelin doğru mu cevap veriyor yoksa halüsinasyon mu görüyor?).
+
+MLOps: Docker, Kubernetes, CI/CD. Modeli eğitip bilgisayarında bırakma, dünyaya aç.
+
+5. Yurt Dışı ve Remote: Döviz Kazanmanın Tek Yolu
+İngilizce bir seçenek değil, işletim sistemidir. İngilizcen yoksa AI alanında dünyayı 6 ay geriden takip edersin.
+
+Kural: Global standartta iş yapmak demek, yazdığın kodun dokümantasyonunu İngilizce yazmak, Open Source projelere İngilizce "Issue" açmak demektir.
+
+Freelance: Upwork'te "veri temizlerim" dersen 5 dolara mahkum olursun. "Şirket içi verilerinizle konuşan güvenli bir RAG sistemi kurarım" dersen saatliğine 50-100 dolar istersin. Niş alan = Yüksek kazanç.
+
+6. Soft Skills: "Teknik Olmayan Mühendislik"
+Veri Mühendisi olarak veri hattı çöktüğünde veya AI Mühendisi olarak model saçmaladığında bunu yönetime nasıl açıklayacaksın?
+
+"Derdimi anlatamıyorum" diyorsan en iyi AI'yı da yapsan kimse sana güvenmez. Karmaşık algoritmaları, finansçıya veya yöneticiye değer (value) üzerinden anlatmayı öğren.
+
+
+
+
+
+(▲) Piyasa çok kötü, Junior (yeni başlayan) olarak iş bulamıyorum. Ne yapmalıyım?
+Pandemi dönemindeki "herkese iş var" balonu söndü. Artık sadece eğitim izlemek yetmez.
+
+GitHub Vitrini: O profil yeşillenecek. Klon projeler yerine kendi araçlarını yaz.
+Open Source: Açık kaynak projelere katkıda bulunmak, sertifikadan değerlidir.
+Network: Discord sunucularına gir, insanlarla tanış, projelerini anlat.
+Soft Skills: Derdini anlatamayan siber güvenlikçiyi kimse istemez.
+
+
+
+
+▲) Yapay Zeka (AI) çıktı, yazılımcılık bitiyor mu? İşsiz mi kalacağız?
+Sakin ol şampiyon! Yapay zeka senin işini elinden almayacak, Yapay zekayı iyi kullanan biri senin işini elinden alacak. Kod yazmak artık "amelelik" yapmaktan çıkıp "mimarlık" yapmaya evriliyor. ChatGPT, Copilot gibi araçları "rakip" olarak değil, "süper zeki stajyerin" olarak gör.
+
+Yazilim ogrenmek konusunda bir SSS belgemiz var, bir goz at cano https://github.com/LuNiZz/siber-guvenlik-sss/blob/master/Belgeler/yazilim.md
+
+Ozetle, temel tavsiyelerim ve gozlemlerim sunlar;
+
+AI Kodlama Araçları ve İş Piyasası: CEO’lar AI araçlarının etkisini abarttı, çok fazla geliştirici işten çıkarıldı. Piyasa toparlanıyor, ancak 2019’daki “altın çağ” seviyesine dönmeyecek. LLM’ler (büyük dil modelleri) sayesinde Linkedin'de vs iş ilanlarına spam başvurular arttı; işe alım süreci zorlaştı.
+
+İş Ararken: Networking kritik: Konferanslara, meetuplara katılın, açık kaynak projelere katkı verin, topluluklarda aktif olun. “AI her şeyi sahte yapabilir” çağında insan gibi görünmek önemli: Gerçek etkinliklere katılın, projelerinizi paylaşın.
+
+AI son durumu: AI araçları geliştiricileri tamamen değiştirmiyor; sadece hız kazandırıyor. Kod üretimi hâlâ insan gözetimi gerektiriyor; bakım ve mimari kararlar kritik. LLM’ler prototip oluşturmak için faydalı ama üretim kodu için riskli (teknik borç artıyor). AI hype’ı azaldı; şirketler artık “AI geliştiriciyi güçlendirir” mesajına geçti.
+
+
+
+20. Serbest (Freelance) yazılım geliştirici olarak nasıl iş bulabilirim?
+Upwork, Fiverr, Bionluk gibi siteler başlangıçtır. Ancak en iyi işler Networking (çevre) ve GitHub/LinkedIn profilinizin güçlü olmasıyla gelir.
+
+ 
+
+
+(▲) LLM (Large Language Models) kullanarak kendi AI uygulamalarımı nasıl geliştirebilirim?
+Python öğreneceksin, OpenAI veya Anthropic API'si ile konuşmayı öğreneceksin. LangChain diye bir framework var, bunu öğrenirsen sırtın yere gelmez. Vektör veritabanlarını (Pinecone vs.) da araştır.
+
+Algoritmayı ve kod yazmayı ücretsiz bir şekilde nasıl öğreniriz?
+Bu konudaki linkleri aşağıda Programlama Kaynakları başlığı altında topladım, oraya bir tıkla ;)
+
+bunu da unutma Yazilim-SSS : https://github.com/LuNiZz/siber-guvenlik-sss/blob/master/Belgeler/yazilim.md
+
+
+
+
+ (▲) Roadmap (Yol Haritası)
+Roadmap.sh diye efsane bir site var. Olmak istediğin alanı (Cyber Security, DevOps, Backend vs.) seç ve adım adım neleri öğrenmen gerektiğini gör. Kaybolduğun zaman pusulan burası.
+
+ 
+ 
+(▲) Yurt dışına remote (uzaktan) çalışıp döviz kazanmak istiyorum, yol haritası nedir?
+Birinci kural: İNGİLİZCE. Bak aşağıda da yazdım, İngilizcen yoksa bu kapı sana %99 kapalı. İkinci kural: Global standartlarda iş yapman lazım. Önce yerelde piş, kurumsal tecrübe edin, bu süreçte İngilizceni ana dilin gibi yap, sonra LinkedIn'den ve remote iş sitelerinden yardır.
+
+ 
+ Mobil uygulama için Flutter mı, React Native mi, Native mi?
+Flutter: Tek kod, yüksek performans. React Native: Web (JS/React) bilgin varsa çok hızlı adapte olursun. Native (Swift/Kotlin): En yüksek performans, platforma tam hakimiyet ama daha zahmetli. Seçim senin.
+
+
+
+
+

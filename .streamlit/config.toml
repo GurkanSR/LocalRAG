@@ -1,0 +1,5 @@
+[server]
+# transformers paketinin taranmasi torchvision traceback'leri urettigi icin
+# dosya izleyici kapatildi; kod degisikliginde uygulamayi elle yeniden baslatin.
+fileWatcherType = "none"
+headless = true

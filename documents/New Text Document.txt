@@ -1,0 +1,141 @@
+İşte adım adım **Intelligent Customer Support Orchestrator** mimarisi:
+
+---
+
+### 1. Giriş Katmanı (Trigger Layer)
+
+Her şey bir tetikleyici ile başlar. Kullanıcıdan gelen mesajın sisteme girdiği noktadır.
+
+* **Kanallar:** WhatsApp (Twilio/Wati), Telegram, Email, ya da web sitendeki bir Chat widget'ı.
+* **n8n Düğümü:** `Webhook` veya ilgili uygulamanın `Trigger` düğümü.
+
+### 2. Zihin Katmanı (The Router Agent - Beyin)
+
+Gelen mesajın ne anlama geldiğini çözen en kritik aşama burasıdır. Bir LLM (OpenAI, Anthropic vb.) bu aşamada **Niyet Analizi (Intent Analysis)** yapar.
+
+* **Router Görevi:** Mesajı şu kategorilere ayırır:
+* **Bilgi Talebi:** "İade politikanız nedir?" (RAG'e gider).
+* **İşlem Talebi:** "Siparişimin durumunu kontrol et." (API'ye gider).
+* **Şikayet/Destek:** "Ürünüm bozuk çıktı." (Canlı desteğe veya Ticket sistemine gider).
+
+
+
+### 3. Bilgi ve Aksiyon Katmanı (Knowledge & Tools)
+
+Router kararını verdikten sonra ilgili kola yönlendirme yapar:
+
+* **A: RAG (Retrieval-Augmented Generation) Akışı:**
+* **Vector Store:** Pinecone veya Supabase içinde saklanan dokümanlar (PDF, SSS, kullanım kılavuzları).
+* **Süreç:** Kullanıcı sorusu vektöre çevrilir (Embedding), DB'de benzerlik araması yapılır ve en alakalı metin parçası çekilip LLM'e "Bu bilgiye dayanarak cevapla" denir.
+
+
+* **B: API & Tool Akışı (Action):**
+* **Dış Bağlantılar:** Shopify (Sipariş sorgulama), Stripe (Ödeme kontrolü), HubSpot (Müşteri kaydı).
+* **Süreç:** LLM, n8n üzerindeki HTTP Request düğümlerini tetikleyerek gerçek zamanlı veri çeker.
+
+
+
+### 4. Çıkış ve Hafıza Katmanı (Output & Memory)
+
+Son aşamada kullanıcıya anlamlı bir cevap dönülür ve bu konuşma "hatırlanmak" üzere kaydedilir.
+
+* **Kişiselleştirme:** "Merhaba Gürkan, siparişin şu an yolda..." gibi kullanıcı verisiyle zenginleştirilmiş cevaplar.
+* **Hafıza (Memory):** Konuşma geçmişi (Window Buffer Memory) Redis veya bir SQL veritabanında saklanır ki kullanıcı "Az önce sorduğum şey..." dediğinde sistem kopmasın.
+
+---
+
+### Mimarinin Özeti (Tablo)
+
+| Katman | n8n Düğüm/Teknoloji | Görevi |
+| --- | --- | --- |
+| **Input** | Webhook / IM Trigger | Mesajı yakala. |
+| **Orchestrator** | AI Agent Node | Niyeti anla ve karar ver. |
+| **Brain** | OpenAI (GPT-4o) / Claude | Muhakeme yap. |
+| **Knowledge** | Pinecone / Qdrant | Bilgi bankasından veri getir. |
+| **Actions** | HTTP Request / Shopify Node | Sistemsel işlem yap. |
+| **Memory** | Postgres / Redis | Konuşmayı hatırla. |
+
+---
+
+Bu mimariyi n8n üzerinde kurarken en çok vakit harcayacağımız yer **"Router Agent"**ın prompt mühendisliği ve hata yönetimi (Error Handling) olacak. Çünkü bir müşteri "Siparişimi iade etmek istiyorum" dediğinde, sistemin hem iade politikasını (RAG) bilmesi hem de iade sürecini (API) başlatması gerekebilir.
+
+
+Harika bir mühendislik yaklaşımıyla, bu projeyi bir "oyuncak" olmaktan çıkarıp ölçeklenebilir bir **kurumsal AI sistemi** seviyesine taşıyalım. n8n'in "AI Agent" yeteneklerini kullanarak, en ince ayrıntısına kadar katmanlandırılmış mimariyi aşağıda bulabilirsin.
+
+---
+
+## 🛠 Teknoloji Yığını (The Stack)
+
+* **Orchestration:** n8n (Self-hosted Docker tavsiye edilir; performans ve gizlilik için).
+* **LLM (Brain):** GPT-4o veya Claude 3.5 Sonnet (Mantık ve Tool-calling için en iyileri).
+* **Vector Database:** Pinecone (Serverless) veya Qdrant (Hız ve hibrit arama için).
+* **Embeddings:** OpenAI `text-embedding-3-small` (Maliyet/performans dengesi).
+* **Memory Store:** Redis veya Postgres (Chat geçmişini milisaniyeler içinde çekmek için).
+* **API Gateway:** n8n Webhook / Typebot (Arayüz için).
+
+---
+
+## 🏛 Katmanlı Sistem Mimarisi
+
+### Adım 1: Giriş ve Ön İşleme (Ingestion & Pre-processing)
+
+Sistem bir mesaj aldığında doğrudan LLM'e göndermez. Önce veriyi sanitize ederiz.
+
+* **Webhook (Entry):** WhatsApp (Twilio), Email veya Custom Webhook.
+* **Session Handler:** Gelen mesajın `sessionId` değerini kontrol et. Kullanıcı yeni mi yoksa devam eden bir konuşma mı var?
+* **Language Detection:** (Opsiyonel) Eğer global bir destekse, n8n Code Node (JavaScript) ile dili algılayıp sistemi o dilde cevap vermeye zorla.
+
+### Adım 2: Akıllı Yönlendirme ve Niyet Analizi (Intent Routing)
+
+Burada n8n **"AI Agent"** node'u devreye girer. Bu node, bir "Router" olarak görev yapar.
+
+* **System Prompt:** "Sen bir orkestra şefisin. Kullanıcının talebini analiz et: Eğer bilgi istiyorsa `Search_Knowledge`, bir işlem (iptal, iade, sorgu) istiyorsa `Execute_Action` aracını kullan."
+* **Few-Shot Prompting:** Router'a örnekler vererek yanılma payını %1'in altına düşürürüz.
+
+### Adım 3: RAG Hattı - Bilgi Geri Getirme (The Knowledge Pipeline)
+
+Eğer niyet "Bilgi Talebi" ise sistem şu alt adımları izler:
+
+1. **Query Optimization:** Kullanıcının sorusunu (örn: "Nasıl yaparım?") vektör aramasına uygun hale getirmek için yeniden yazar.
+2. **Vector Store Tool:** n8n üzerindeki `Vector Store Tool` düğümü çalışır.
+* **Search Type:** Similarity Search + Metadata Filtering (Örn: Sadece "İade" kategorisindeki dokümanlara bak).
+* **Context Injection:** En alakalı 3-5 metin parçası (chunks) alınır ve LLM'in prompt'una "Aşağıdaki bağlamı kullanarak cevap ver" şeklinde gömülür.
+
+
+
+### Adım 4: Aksiyon ve Tool Katmanı (Tool Calling)
+
+Eğer niyet "İşlem" ise sistem dış dünyaya bağlanır:
+
+* **Dynamic API Calls:** LLM, hangi API'yi çağıracağını seçer.
+* *Örnek:* Kullanıcı "Siparişim nerede?" dediğinde, LLM `get_order_status(order_id)` fonksiyonunu (HTTP Request Node) tetikler.
+
+
+* **Data Transformation:** API'den gelen ham JSON verisi (örn: `{status: 4, delivery_date: "2026-03-01"}`), LLM tarafından insan diline ("Siparişiniz yolda, 1 Mart'ta kapınızda!") çevrilir.
+
+### Adım 5: Hafıza ve Bağlam Yönetimi (Memory Management)
+
+Konuşmanın kopmaması için **"Window Buffer Memory"** kullanılır.
+
+* **Postgres Chat History:** Her mesaj ve cevap bir SQL tablosuna kaydedilir.
+* **Context Window:** LLM'e sadece son 10 mesaj gönderilerek hem token tasarrufu sağlanır hem de LLM'in kafasının karışması engellenir.
+
+---
+
+## 🚀 İş Akış Şeması (Workflow Logic)
+
+| Aşama | Teknoloji | n8n Düğüm Tipi | Detay |
+| --- | --- | --- | --- |
+| **Trigger** | Webhook | `Webhook` | JSON payload karşılanır. |
+| **Brain** | GPT-4o | `AI Agent` | Karar verici merkez. |
+| **Memory** | Redis/Postgres | `Custom Tool` | Geçmiş konuşmaları enjekte eder. |
+| **Knowledge** | Pinecone | `Vector Store Tool` | SSS ve dökümanlardan veri çeker. |
+| **Actions** | Custom APIs | `HTTP Request` | Shopify, CRM veya ERP entegrasyonu. |
+| **Output** | Final LLM | `AI Agent` | Son cevabı markanın tonuna göre oluşturur. |
+
+---
+
+## 💡 Kritik "Pro" İpuçları
+
+1. **Error Handling:** Eğer API'den hata dönerse (örn: Sipariş bulunamadı), LLM'in "Sistem hatası" demek yerine "Girdiğiniz sipariş numarasını kontrol edebilir misiniz?" demesini sağlayacak `Error Branch` yapıları kurmalısın.
+2. **Human-in-the-loop:** Eğer LLM güven skoru (confidence score) düşükse veya müşteri "İnsanla konuşmak istiyorum" derse, n8n akışı otomatik olarak Slack veya bir canlı destek paneline (Chatwoot vb.) `Ticket` açarak devretmeli.
